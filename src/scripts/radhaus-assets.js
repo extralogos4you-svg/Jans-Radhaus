@@ -11,7 +11,7 @@
  * rendert die Engine die prozedurale Fahrrad-Sequenz als Fallback,
  * damit die Seite in jedem Zustand praesentabel ist.
  */
-window.RADHAUS_ASSETS = {
+export const RADHAUS_ASSETS = {
   timeline: [
     // Clip 1 - Transform: Rad baut sich aus seinen Teilen zusammen
     { url: '', url4K: '', reverse: false, span: 1.6 },

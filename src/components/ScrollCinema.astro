@@ -1,0 +1,51 @@
+---
+const beats = [
+  {
+    align: 'beat-right',
+    kicker: '01 — Aufbau',
+    title: 'Millimeter\u00ADarbeit statt Karton\u00ADware.',
+    text: 'Jedes Rad, das den Laden verlässt, wird komplett zerlegt, gefettet, mit Drehmoment montiert und Probe gefahren. Auch das, was fertig geliefert wurde.',
+  },
+  {
+    align: 'beat-left',
+    kicker: '02 — Passform',
+    title: 'Sitzposition wird gemessen, nicht geschätzt.',
+    text: 'Bikefitting mit Sattel-, Cleat- und Cockpit-Anpassung. 90 Minuten, danach fährst du dasselbe Rad — nur ohne Nacken- und Knieschmerzen.',
+  },
+  {
+    align: 'beat-right',
+    kicker: '03 — Antrieb',
+    title: 'Der Unterschied liegt im Detail, das man hört.',
+    text: 'Schaltwerk justiert, Kette gemessen, Lager geprüft. Wenn es beim Treten leise ist, war jemand gründlich.',
+  },
+];
+---
+
+{/* Scroll-Cinema: ein Objekt, das den Bildschirm nie verlässt */}
+<canvas id="stage" aria-hidden="true"></canvas>
+
+<section id="scroll-track" class="track">
+  <div class="beat beat-hero">
+    <p class="kicker"><span></span>Fahrradfachgeschäft seit 2009<span></span></p>
+    <h1>JEDES RAD<br />BEGINNT ALS<br />EINZELTEIL.</h1>
+    <p class="lede">
+      Jans Radhaus baut, schraubt und stimmt ab — Rennrad, Gravel, MTB und E-Bike.
+      Meisterwerkstatt, kein Massenlager.
+    </p>
+    <p class="scroll-hint">Scrollen</p>
+  </div>
+
+  {
+    beats.map((beat) => (
+      <div class={`beat ${beat.align}`}>
+        <p class="kicker">{beat.kicker}</p>
+        <h2>{beat.title}</h2>
+        <p>{beat.text}</p>
+      </div>
+    ))
+  }
+</section>
+
+<script>
+  import '../scripts/frame-stage.js';
+</script>

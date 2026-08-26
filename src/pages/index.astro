@@ -1,0 +1,160 @@
+---
+import Base from '../layouts/Base.astro';
+import SiteHeader from '../components/SiteHeader.astro';
+import ScrollCinema from '../components/ScrollCinema.astro';
+
+const werkstatt = [
+  ['Diagnose & Kostenvoranschlag', 'Wir schauen zuerst drauf und rufen an, bevor wir schrauben. Keine Überraschung auf der Rechnung.'],
+  ['E-Bike Service', 'Zertifiziert für Bosch- und Shimano-Antriebe: Software-Update, Akkudiagnose, Motorlager, Bremsen.'],
+  ['Laufradbau', 'Handeingespeichte Laufräder, zentriert und spannungsgemessen. Auch Reparatur alter Naben statt Neukauf.'],
+  ['Hydraulikbremsen', 'Entlüften, Belagwechsel, Scheiben planschleifen — Shimano, SRAM, Magura, Campagnolo.'],
+  ['Rahmen & Carbon', 'Gewinde nachschneiden, Steuersatz pressen, Carbonmontage mit Drehmoment und Montagepaste.'],
+  ['Notfallhilfe', 'Platten, gerissene Kette, verzogenes Laufrad: kurze Sachen machen wir zwischendurch, wenn die Bank frei ist.'],
+];
+
+const raeder = [
+  ['Rennrad', 'Straße', 'Alu bis Carbon, mechanisch oder Di2. Ab ca. 1.290 €.'],
+  ['Gravel', 'Schotter', 'Breite Reifen, Taschenösen, alltagstauglich. Ab ca. 1.490 €.'],
+  ['MTB', 'Trail', 'Hardtail und Fully, Fahrwerk auf dein Gewicht gesetzt. Ab ca. 1.590 €.'],
+  ['E-Bike', 'Alltag', 'Bosch- und Shimano-Antriebe, Trekking und City. Ab ca. 2.390 €.'],
+];
+
+const preise = [
+  {
+    title: 'Kleine Durchsicht',
+    amount: '59 €',
+    featured: false,
+    items: ['Schaltung & Bremsen einstellen', 'Reifendruck, Speichenspannung', 'Alle Schrauben auf Drehmoment', 'Sichtprüfung Verschleiß'],
+  },
+  {
+    title: 'Große Inspektion',
+    amount: '129 €',
+    featured: true,
+    items: ['Alles aus der kleinen Durchsicht', 'Antrieb gereinigt & vermessen', 'Lager geprüft, Steuersatz gefettet', 'Laufräder zentriert', 'Probefahrt & Protokoll'],
+  },
+  {
+    title: 'E-Bike Check',
+    amount: '99 €',
+    featured: false,
+    items: ['Antriebsdiagnose & Update', 'Akku-Kapazitätsmessung', 'Bremsen & Sicherheitscheck', 'Fehlerspeicher auslesen'],
+  },
+  {
+    title: 'Bikefitting',
+    amount: '149 €',
+    featured: false,
+    items: ['90 Minuten auf deinem Rad', 'Sattel-, Cleat- & Cockpitposition', 'Maßprotokoll zum Mitnehmen', 'Nachjustierung inklusive'],
+  },
+];
+
+const fakten = [
+  ['2009', 'gegründet'],
+  ['48 h', 'übliche Werkstattzeit'],
+  ['5.000+', 'Räder im Service'],
+  ['Meister', 'Zweiradmechatronik'],
+];
+
+const jahr = new Date().getFullYear();
+---
+
+<Base
+  title="Jans Radhaus — Fahrradfachgeschäft & Meisterwerkstatt"
+  description="Jans Radhaus — Fahrradfachgeschäft mit Meisterwerkstatt. Beratung, Verkauf, Service für Rennrad, Gravel, MTB und E-Bike."
+>
+  <SiteHeader />
+
+  <main id="top">
+    <ScrollCinema />
+
+    <section id="werkstatt" class="panel photo-panel">
+      <div class="panel-head">
+        <p class="kicker">Werkstatt</p>
+        <h2>Meisterbetrieb mit Termin — meist in 48 Stunden zurück.</h2>
+      </div>
+      <div class="grid-3">
+        {werkstatt.map(([titel, text]) => (
+          <article><h3>{titel}</h3><p>{text}</p></article>
+        ))}
+      </div>
+    </section>
+
+    <section id="raeder" class="panel dark">
+      <div class="panel-head">
+        <p class="kicker">Räder</p>
+        <h2>Vier Kategorien. Alle fahrbereit im Laden.</h2>
+      </div>
+      <div class="cards">
+        {raeder.map(([tag, titel, text]) => (
+          <article class="card"><span class="tag">{tag}</span><h3>{titel}</h3><p>{text}</p></article>
+        ))}
+      </div>
+      <p class="note">Probefahrt ohne Kaufzwang. Wer bei uns kauft, bekommt die erste Durchsicht nach 300 km gratis.</p>
+    </section>
+
+    <section id="service" class="panel">
+      <div class="panel-head">
+        <p class="kicker">Service &amp; Preise</p>
+        <h2>Feste Pakete, ehrlich kalkuliert.</h2>
+      </div>
+      <div class="prices">
+        {preise.map((paket) => (
+          <div class={paket.featured ? 'price featured' : 'price'}>
+            <h3>{paket.title}</h3>
+            <p class="amount">{paket.amount}</p>
+            <ul>{paket.items.map((item) => <li>{item}</li>)}</ul>
+          </div>
+        ))}
+      </div>
+      <p class="note">Ersatzteile nach Aufwand. Werkstattstunde 69 €. Kostenvoranschlag ab 40 € Reparatursumme kostenlos.</p>
+    </section>
+
+    <section id="jan" class="panel dark split">
+      <div>
+        <p class="kicker">Über Jan</p>
+        <h2>Ein Meister, zwei Hände, keine Warteschlange am Telefon.</h2>
+        <p>
+          Jan hat 2009 mit einer Werkbank in einer Garage angefangen und schraubt heute mit einem
+          kleinen Team im Laden. Zweiradmechatroniker-Meister, Bosch- und Shimano-zertifiziert, im
+          Sommer selbst auf Schotter unterwegs.
+        </p>
+        <p>
+          Was hier nicht passiert: Räder aus dem Karton ohne Kontrolle verkaufen, Verschleißteile
+          tauschen, die noch fahren, oder Reparaturen ohne Rückfrage abrechnen.
+        </p>
+      </div>
+      <ul class="facts">
+        {fakten.map(([wert, label]) => (
+          <li><strong>{wert}</strong><span>{label}</span></li>
+        ))}
+      </ul>
+    </section>
+
+    <section id="kontakt" class="panel contact">
+      <div class="panel-head">
+        <p class="kicker">Kontakt</p>
+        <h2>Komm vorbei oder ruf kurz an.</h2>
+      </div>
+      <div class="grid-3">
+        <article>
+          <h3>Adresse</h3>
+          <p>Jans Radhaus<br />Musterstraße 12<br />12345 Musterstadt</p>
+        </article>
+        <article>
+          <h3>Öffnungszeiten</h3>
+          <p>Di – Fr&nbsp;&nbsp;10 – 18 Uhr<br />Sa&nbsp;&nbsp;10 – 14 Uhr<br />Mo &amp; So geschlossen</p>
+        </article>
+        <article>
+          <h3>Direkt</h3>
+          <p>
+            <a href="tel:+490000000000">0000 / 000 00 00</a><br />
+            <a href="mailto:hallo@jans-radhaus.de">hallo@jans-radhaus.de</a>
+          </p>
+        </article>
+      </div>
+      <a class="cta" href="mailto:hallo@jans-radhaus.de?subject=Werkstatttermin">Werkstatttermin anfragen</a>
+    </section>
+
+    <footer class="footer">
+      <span>© {jahr} Jans Radhaus — Fahrradfachgeschäft</span>
+    </footer>
+  </main>
+</Base>

@@ -10,10 +10,12 @@
  * Kamerafahrt ueber die echten Studioaufnahmen in assets/ (renderShots) -
  * gleiche Scroll-Mechanik, nur mit Stills statt Footage.
  */
+import { RADHAUS_ASSETS } from './radhaus-assets.js';
+
 (function () {
   'use strict';
 
-  const ASSETS = window.RADHAUS_ASSETS;
+  const ASSETS = RADHAUS_ASSETS;
   const canvas = document.getElementById('stage');
   const ctx = canvas.getContext('2d', { alpha: false });
   const isMobile = window.matchMedia('(max-width: 900px)').matches;
@@ -138,10 +140,10 @@
   // Keyframes der Kamerafahrt ueber echte Studioaufnahmen.
   // in/out = Sichtbarkeitsfenster im Scrollverlauf, zoom/pan = Kamerabewegung.
   const SHOTS = [
-    { src: 'assets/hero-00.jpg', in: 0.00, out: 0.30, zoom: [1.16, 1.02], pan: [0.02, -0.01] },
-    { src: 'assets/hero-01.jpg', in: 0.27, out: 0.58, zoom: [1.04, 1.14], pan: [-0.02, 0.03] },
-    { src: 'assets/hero-02.jpg', in: 0.55, out: 0.80, zoom: [1.06, 1.18], pan: [0.03, -0.03] },
-    { src: 'assets/hero-03.jpg', in: 0.77, out: 1.00, zoom: [1.02, 1.22], pan: [0.0, 0.04] },
+    { src: '/assets/hero-00.jpg', in: 0.00, out: 0.30, zoom: [1.16, 1.02], pan: [0.02, -0.01] },
+    { src: '/assets/hero-01.jpg', in: 0.27, out: 0.58, zoom: [1.04, 1.14], pan: [-0.02, 0.03] },
+    { src: '/assets/hero-02.jpg', in: 0.55, out: 0.80, zoom: [1.06, 1.18], pan: [0.03, -0.03] },
+    { src: '/assets/hero-03.jpg', in: 0.77, out: 1.00, zoom: [1.02, 1.22], pan: [0.0, 0.04] },
   ];
   const FADE = 0.03; // kurze Blende, damit nie zwei Aufnahmen lange uebereinander liegen
 

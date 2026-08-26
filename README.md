@@ -1,26 +1,36 @@
 # Jans Radhaus — Scroll-Cinema Website
 
-Statische Website (kein Build, kein Framework) nach dem Prinzip aus "Jonah's Web Strategy":
-ein Hero-Objekt, das den Bildschirm nie verlässt und Frame-für-Frame am Scrollbalken hängt.
+Astro-Website nach dem Prinzip aus "Jonah's Web Strategy": ein Hero-Objekt, das den Bildschirm
+nie verlässt und Frame-für-Frame am Scrollbalken hängt.
 
 ## Lokal starten
 
 ```bash
 cd jans-radhaus
-python3 -m http.server 8123
-# http://localhost:8123
+npm install
+npm run dev
+# http://localhost:4321
 ```
+
+`npm run build` schreibt die statische Seite nach `dist/`, `npm run preview` serviert sie.
+
+## Deploy (Cloudflare Pages)
+
+Framework preset: Astro · Build command: `npm run build` · Output directory: `dist`
 
 ## Struktur
 
 | Datei | Zweck |
 | --- | --- |
-| `index.html` | Seite: Scroll-Track mit Copy-Beats + Sektionen (Werkstatt, Räder, Preise, Über Jan, Kontakt) |
-| `styles.css` | Theme (Signal-Orange `#ff5a1f`, Anton/Inter), Scrims, Mobile-Pass |
-| `components/frame-stage.js` | Engine: Frame-Capture, IndexedDB-Cache, Canvas-Scrub, Foto-Kamerafahrt als Fallback |
-| `lib/radhaus-assets.js` | Asset-Slots der Timeline (`{ url, url4K, reverse, span }`) |
-| `assets/hero-00..03.jpg` | Echte Studioaufnahmen: Einzelteile → komplettes Rad → Dreiviertelansicht → Antrieb-Makro |
-| `assets/werkstatt.jpg` | Hintergrund der Werkstatt-Sektion |
+| `src/pages/index.astro` | Seite: Sektionen (Werkstatt, Räder, Preise, Über Jan, Kontakt) als Daten-Arrays |
+| `src/layouts/Base.astro` | HTML-Gerüst, Meta, Fonts |
+| `src/components/ScrollCinema.astro` | Canvas + Scroll-Track mit den Copy-Beats |
+| `src/components/SiteHeader.astro` | Navigation inkl. Mobile-Drawer |
+| `src/styles/global.css` | Theme (Signal-Orange `#ff5a1f`, Anton/Inter), Scrims, Mobile-Pass |
+| `src/scripts/frame-stage.js` | Engine: Frame-Capture, IndexedDB-Cache, Canvas-Scrub, Foto-Kamerafahrt als Fallback |
+| `src/scripts/radhaus-assets.js` | Asset-Slots der Timeline (`{ url, url4K, reverse, span }`) |
+| `public/assets/hero-00..03.jpg` | Echte Studioaufnahmen: Einzelteile → komplettes Rad → Dreiviertelansicht → Antrieb-Makro |
+| `public/assets/werkstatt.jpg` | Hintergrund der Werkstatt-Sektion |
 
 Die Engine folgt der Regel aus dem PDF: **nie `video.currentTime` scrubben.** Clips werden
 einmal unsichtbar abgespielt, jeder Frame per `requestVideoFrameCallback` als WebP gecaptured,
@@ -30,9 +40,9 @@ Mobile (< 900px) die 1080p-Quelle.
 ## Echte Footage einsetzen
 
 Solange alle `url`-Slots leer sind, fährt die Engine eine Kamerafahrt über die Fotos in
-`assets/` (Einzelteile → komplettes Rad → Orbit → Push-in auf den Antrieb), inklusive Zoom,
+`public/assets/` (Einzelteile → komplettes Rad → Orbit → Push-in auf den Antrieb), inklusive Zoom,
 Schwenk und kurzer Blende — ebenfalls komplett vom Scroll getrieben. Sobald echte Clips
-vorliegen, nur die URLs in `lib/radhaus-assets.js` eintragen; die Fotos werden dann automatisch
+vorliegen, nur die URLs in `src/scripts/radhaus-assets.js` eintragen; die Fotos werden dann automatisch
 nicht mehr benutzt.
 
 Empfohlene Recipes (Higgsfield, Enhance OFF, Audio OFF, 1080p zuerst, Keeper auf 4K upscalen):

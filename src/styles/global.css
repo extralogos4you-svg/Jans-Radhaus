@@ -166,7 +166,7 @@ body.past-hero .nav {
 .photo-panel {
   background:
     linear-gradient(rgba(6, 6, 8, 0.9), rgba(6, 6, 8, 0.94)),
-    url('assets/werkstatt.jpg') center / cover no-repeat fixed;
+    url('/assets/werkstatt.jpg') center / cover no-repeat fixed;
 }
 
 .panel-head { max-width: 900px; margin-bottom: clamp(2.5rem, 5vw, 4rem); }

@@ -1,0 +1,41 @@
+---
+const links = [
+  { href: '#werkstatt', label: 'Werkstatt' },
+  { href: '#raeder', label: 'Räder' },
+  { href: '#service', label: 'Service & Preise' },
+  { href: '#jan', label: 'Über Jan' },
+  { href: '#kontakt', label: 'Kontakt' },
+];
+---
+
+<header class="nav">
+  <a class="wordmark" href="#top">JANS<span>RADHAUS</span></a>
+  <nav class="nav-links">
+    {links.map((l) => <a href={l.href}>{l.label}</a>)}
+  </nav>
+  <a class="nav-cta" href="#kontakt">Termin</a>
+  <button class="burger" aria-label="Menü" aria-expanded="false">☰</button>
+</header>
+
+<div class="drawer" hidden>
+  {links.map((l) => <a href={l.href}>{l.label}</a>)}
+</div>
+
+<script>
+  const burger = document.querySelector('.burger');
+  const drawer = document.querySelector('.drawer');
+
+  burger?.addEventListener('click', () => {
+    const open = drawer?.hasAttribute('hidden');
+    drawer?.toggleAttribute('hidden', !open);
+    burger.setAttribute('aria-expanded', String(open));
+  });
+
+  drawer?.addEventListener('click', (event) => {
+    const target = event.target as HTMLElement;
+    if (target.tagName === 'A') {
+      drawer.setAttribute('hidden', '');
+      burger?.setAttribute('aria-expanded', 'false');
+    }
+  });
+</script>
