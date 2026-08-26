@@ -155,12 +155,19 @@ import { RADHAUS_ASSETS } from './radhaus-assets.js';
     return Object.assign({ img }, s);
   });
 
+  // Querformat: formatfuellend. Hochformat: das Rad wird komplett gezeigt und
+  // in die obere Bildhaelfte gesetzt, damit die Copy darunter Platz hat.
   function drawCover(g, img, w, h, zoom, panX, panY, alpha) {
-    const base = Math.max(w / img.width, h / img.height) * zoom;
+    const portrait = h > w;
+    const base = portrait
+      ? Math.min(w / img.width, (h * 0.62) / img.height) * zoom
+      : Math.max(w / img.width, h / img.height) * zoom;
     const dw = img.width * base;
     const dh = img.height * base;
+    const cy = portrait ? h * 0.34 : h / 2;
+
     g.globalAlpha = alpha;
-    g.drawImage(img, (w - dw) / 2 + panX * w, (h - dh) / 2 + panY * h, dw, dh);
+    g.drawImage(img, (w - dw) / 2 + panX * w, cy - dh / 2 + panY * h, dw, dh);
     g.globalAlpha = 1;
   }
 
@@ -188,8 +195,9 @@ import { RADHAUS_ASSETS } from './radhaus-assets.js';
       drawCover(g, shot.img, w, h, zoom, shot.pan[0] * t, shot.pan[1] * t, alpha);
     }
 
-    // Kanten abdunkeln, Mitte hell lassen
-    const vig = g.createRadialGradient(w / 2, h / 2, Math.min(w, h) * 0.22, w / 2, h / 2, Math.max(w, h) * 0.72);
+    // Kanten abdunkeln, das Rad hell lassen
+    const cy = h > w ? h * 0.34 : h / 2;
+    const vig = g.createRadialGradient(w / 2, cy, Math.min(w, h) * 0.22, w / 2, cy, Math.max(w, h) * 0.72);
     vig.addColorStop(0, 'rgba(0,0,0,0)');
     vig.addColorStop(1, 'rgba(0,0,0,0.82)');
     g.fillStyle = vig;

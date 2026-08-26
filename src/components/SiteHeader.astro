@@ -22,20 +22,25 @@ const links = [
 </div>
 
 <script>
-  const burger = document.querySelector('.burger');
-  const drawer = document.querySelector('.drawer');
+  const burger = document.querySelector<HTMLButtonElement>('.burger');
+  const drawer = document.querySelector<HTMLDivElement>('.drawer');
 
-  burger?.addEventListener('click', () => {
-    const open = drawer?.hasAttribute('hidden');
-    drawer?.toggleAttribute('hidden', !open);
+  function setMenu(open: boolean) {
+    if (!burger || !drawer) return;
+    drawer.toggleAttribute('hidden', !open);
     burger.setAttribute('aria-expanded', String(open));
-  });
+    burger.textContent = open ? '✕' : '☰';
+    burger.setAttribute('aria-label', open ? 'Menü schließen' : 'Menü');
+    document.body.classList.toggle('menu-open', open);
+  }
+
+  burger?.addEventListener('click', () => setMenu(drawer?.hasAttribute('hidden') ?? false));
 
   drawer?.addEventListener('click', (event) => {
-    const target = event.target as HTMLElement;
-    if (target.tagName === 'A') {
-      drawer.setAttribute('hidden', '');
-      burger?.setAttribute('aria-expanded', 'false');
-    }
+    if ((event.target as HTMLElement).tagName === 'A') setMenu(false);
+  });
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') setMenu(false);
   });
 </script>
